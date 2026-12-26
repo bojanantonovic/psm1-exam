@@ -1,10 +1,9 @@
 import { Question } from './question.model';
 
 /**
- * Additional situation questions for the focus areas Forecasting and Release Planning, Artifacts,
- * Product Backlog Management, Product Value, Coaching, Stakeholders & Customers and Done.
- * Written for this app from the Scrum Guide 2020 and the Evidence-Based Management guide;
- * generated from apps/banks/psm_focus.py – edit there.
+ * Additional situation questions: weak focus areas (ids 121–180) and topics of the Scrum.org learning
+ * series (from 181). Written for this app; generated from apps/banks/psm_focus.py and psm_series.py –
+ * edit there and run apps/tools/make_focus.py.
  */
 export const FOCUS_QUESTIONS: readonly Question[] = [
   {
@@ -1024,5 +1023,624 @@ export const FOCUS_QUESTIONS: readonly Question[] = [
     ],
     "explanation": "The moment a Product Backlog item meets the Definition of Done, an Increment is born.",
     "section": "Increment and Definition of Done"
+  },
+  {
+    "id": 181,
+    "area": "Empiricism",
+    "type": "single",
+    "text": "Everyone agrees on a problem, but the solution is not obvious. Experts can analyse it and then predict the result. What kind of problem is this?",
+    "options": [
+      "Complicated.",
+      "Simple.",
+      "Complex.",
+      "Chaotic."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Complicated problems can be solved by expert analysis; the outcome is predictable afterwards. Complex problems need experiments because cause and effect are clear only in hindsight.",
+    "section": "What Scrum is – and is not"
+  },
+  {
+    "id": 182,
+    "area": "Empiricism",
+    "type": "single",
+    "text": "Why is trust important for empiricism?",
+    "options": [
+      "Without trust, people hide bad news and avoid bold experiments, so transparency and learning suffer.",
+      "Trust replaces the need for inspection.",
+      "Trust allows managers to skip the Sprint Review.",
+      "Trust is a Scrum Value and therefore mandatory."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Empirical teams take risks and seek feedback. If a failed hypothesis leads to blame, people stop experimenting and stop making problems visible.",
+    "section": "Empiricism"
+  },
+  {
+    "id": 183,
+    "area": "Empiricism",
+    "type": "single",
+    "text": "An experiment shows that a team's hypothesis about customer behaviour was wrong. How should this be seen?",
+    "options": [
+      "As a result: the team has learned something it did not know before.",
+      "As a failure of the Developer who proposed it.",
+      "As a sign that the team should plan more before experimenting.",
+      "As a reason to stop experimenting."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A disproved hypothesis is valuable evidence. Treating it as failure discourages the experiments empiricism depends on.",
+    "section": "Empiricism"
+  },
+  {
+    "id": 184,
+    "area": "Done",
+    "type": "single",
+    "text": "What is the difference between the Definition of Done and acceptance criteria?",
+    "options": [
+      "The Definition of Done applies to the whole Increment; acceptance criteria apply to one Product Backlog item.",
+      "They are the same thing with different names.",
+      "Acceptance criteria are part of the Scrum Guide; the Definition of Done is not.",
+      "The Definition of Done applies only to the last Sprint before a release."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The Definition of Done is a commitment for the Increment. Acceptance criteria are a complementary practice that describe what a single item must do.",
+    "section": "A good Definition of Done"
+  },
+  {
+    "id": 185,
+    "area": "Done",
+    "type": "multi",
+    "text": "Which are signs of a Definition of Done that does not work well? (Choose three.)",
+    "options": [
+      "Nobody knows where to find it.",
+      "It is so ambitious that the team cannot meet it with its current infrastructure.",
+      "It was imposed without the team's involvement.",
+      "It covers both technical and business readiness.",
+      "It is visible on the team board."
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "A Definition of Done that is hidden, unachievable, too low, too heavy or imposed tends to be ignored. Covering business and technical readiness and being visible are signs of a good one.",
+    "section": "A good Definition of Done"
+  },
+  {
+    "id": 186,
+    "area": "Done",
+    "type": "single",
+    "text": "The Developers want feedback from a stakeholder on a feature that is not Done yet. What is appropriate?",
+    "options": [
+      "Ask for feedback, making clear that the work is not Done and not part of the Increment – outside the Sprint Review presentation.",
+      "Present it at the Sprint Review as part of the Increment.",
+      "Never show unfinished work to anyone.",
+      "Ask the Product Owner to approve a temporary weaker Definition of Done."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Frequent feedback is welcome in Scrum. Only Done work is presented at the Sprint Review, but the team can seek feedback on unfinished work at other times, clearly labelled as not Done.",
+    "section": "A good Definition of Done"
+  },
+  {
+    "id": 187,
+    "area": "Done",
+    "type": "single",
+    "text": "When is the best time to strengthen the Definition of Done?",
+    "options": [
+      "Typically in the Sprint Retrospective, but the team does not have to wait if a change is clearly needed.",
+      "Only at the start of a new release.",
+      "Only when management approves it.",
+      "Never during a Sprint."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The Sprint Retrospective explicitly inspects the Definition of Done. A clearly needed improvement can also be made as soon as it is practical.",
+    "section": "A good Definition of Done"
+  },
+  {
+    "id": 188,
+    "area": "Done",
+    "type": "single",
+    "text": "Which describes a good Definition of Done?",
+    "options": [
+      "It covers everything needed for the Increment to be usable – technical and business readiness.",
+      "It lists only the coding standards.",
+      "It is different for each Product Backlog item.",
+      "It is written by the Product Owner alone."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A good Definition of Done includes product qualities (usability, compliance, documentation) as well as development practices (testing, integration).",
+    "section": "A good Definition of Done"
+  },
+  {
+    "id": 189,
+    "area": "Self-Managing Teams",
+    "type": "single",
+    "text": "An organisation introduces self-managing Scrum Teams. What happens to managers?",
+    "options": [
+      "They shift from directing teams to supporting them, for example with budget, equipment and cooperation from other departments.",
+      "They are no longer needed anywhere in the organisation.",
+      "They continue to assign tasks to the Developers.",
+      "They become Scrum Masters automatically."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A Scrum Team needs no manager to direct its work, but the organisation still needs management – in a supporting role.",
+    "section": "Self-managing teams"
+  },
+  {
+    "id": 190,
+    "area": "Self-Managing Teams",
+    "type": "single",
+    "text": "A stakeholder stops giving feedback, saying the team is self-managing and should decide everything itself. What is the issue?",
+    "options": [
+      "The stakeholder neglects their part: self-management does not mean the team works without feedback and guidance.",
+      "There is no issue – this is how self-management works.",
+      "The team should stop asking stakeholders.",
+      "The Scrum Master should give the feedback instead."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Self-managing teams still need feedback and guidance from stakeholders. Withholding it in the name of self-management abandons a responsibility.",
+    "section": "Self-managing teams"
+  },
+  {
+    "id": 191,
+    "area": "Self-Managing Teams",
+    "type": "tf",
+    "text": "A self-managing Scrum Team must have every specialist skill in-house and never ask for outside help.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Complex work often needs specialists shared between teams. A self-managing team decides how to involve them.",
+    "section": "Self-managing teams"
+  },
+  {
+    "id": 192,
+    "area": "Facilitation",
+    "type": "multi",
+    "text": "Which are facilitation principles described by Scrum.org? (Choose three.)",
+    "options": [
+      "Participatory.",
+      "Purposeful.",
+      "Healthy.",
+      "Directive.",
+      "Hierarchical."
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "The five principles are participatory, healthy, transparency, process and purposeful. They complement the Scrum Values.",
+    "section": "Facilitation"
+  },
+  {
+    "id": 193,
+    "area": "Facilitation",
+    "type": "tf",
+    "text": "Only the Scrum Master may facilitate Scrum events.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Facilitation is a skill. Anyone in the Scrum Team can facilitate; the Developers, for example, often facilitate their own Daily Scrum.",
+    "section": "Facilitation"
+  },
+  {
+    "id": 194,
+    "area": "Facilitation",
+    "type": "single",
+    "text": "Before a refinement workshop, what should a facilitator make sure of first?",
+    "options": [
+      "That the session has a clear objective the participants agree on.",
+      "That the Product Owner has already decided all answers.",
+      "That the session takes exactly one hour.",
+      "That only senior Developers attend."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The principle «purposeful»: each session needs a clear objective that everyone works toward.",
+    "section": "Facilitation"
+  },
+  {
+    "id": 195,
+    "area": "Facilitation",
+    "type": "single",
+    "text": "In a Sprint Review, stakeholders keep reacting to each other's comments without listening. Which facilitation focus fits?",
+    "options": [
+      "Create an engaged, participative working session that encourages listening before reacting.",
+      "End the Sprint Review early.",
+      "Let the Product Owner speak alone to avoid discussion.",
+      "Replace the Review with a written report."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "In the Sprint Review the facilitation focus is a participative working session; active listening and empathy help the group collaborate.",
+    "section": "Facilitation"
+  },
+  {
+    "id": 196,
+    "area": "Coaching",
+    "type": "single",
+    "text": "What is the key difference between coaching and mentoring?",
+    "options": [
+      "A coach stays neutral and shares no own advice or experience; a mentor shares experience and advice.",
+      "A coach works only with individuals; a mentor works only with teams.",
+      "A mentor asks questions; a coach gives answers.",
+      "There is no difference."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Coaching helps the coachee find their own way, without the coach's opinions. Mentoring passes on the mentor's own experience.",
+    "section": "Coaching, teaching and mentoring"
+  },
+  {
+    "id": 197,
+    "area": "Coaching",
+    "type": "single",
+    "text": "The Scrum Master sees that the team is close to finding a good solution on its own and deliberately does not intervene. Which choice of the Scrum.org skill wheel is this?",
+    "options": [
+      "Actively Do Nothing.",
+      "Take Action.",
+      "Teacher.",
+      "Uphold Scrum."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Actively doing nothing is a deliberate choice: it leaves room for the team to learn and decide itself.",
+    "section": "Coaching, teaching and mentoring"
+  },
+  {
+    "id": 198,
+    "area": "Coaching",
+    "type": "multi",
+    "text": "Which are coaching principles? (Choose two.)",
+    "options": [
+      "Neutral: unbiased and non-judgemental.",
+      "Intentional: working toward the coachee's goals, not the coach's agenda.",
+      "Directive: telling the coachee the best solution.",
+      "Evaluative: grading the coachee's performance."
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "explanation": "The coaching principles are intentional, neutral, agreed, systemic and ethical.",
+    "section": "Coaching, teaching and mentoring"
+  },
+  {
+    "id": 199,
+    "area": "Coaching",
+    "type": "single",
+    "text": "Which question best fits a coaching conversation?",
+    "options": [
+      "«What would a good outcome look like for you?»",
+      "«Why didn't you do what I suggested?»",
+      "«Shall I tell you how I solved this in my last team?»",
+      "«Don't you think you should test earlier?»"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Powerful coaching questions are short, open and neutral. Leading questions and own stories belong to other stances, such as mentoring.",
+    "section": "Coaching, teaching and mentoring"
+  },
+  {
+    "id": 200,
+    "area": "Product Value",
+    "type": "single",
+    "text": "When does a Scrum Team actually create value for customers?",
+    "options": [
+      "When an Increment is released and used.",
+      "When an item meets the Definition of Done.",
+      "When the Sprint Review is finished.",
+      "When the Product Backlog is refined."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Done work is releasable, but value appears only when the Increment reaches users and they use it.",
+    "section": "Product value and outcomes"
+  },
+  {
+    "id": 201,
+    "area": "Product Value",
+    "type": "multi",
+    "text": "Which are kinds of product value? (Choose three.)",
+    "options": [
+      "Customer outcomes.",
+      "Business impact.",
+      "Societal benefit.",
+      "Number of story points delivered.",
+      "Hours worked by the team."
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "A product can be valuable through customer outcomes, business impact and benefits to society. Story points and hours are measures of activity, not value.",
+    "section": "Product value and outcomes"
+  },
+  {
+    "id": 202,
+    "area": "Product Value",
+    "type": "single",
+    "text": "Customers keep asking for a feature. What should the Product Owner keep in mind?",
+    "options": [
+      "A request does not prove value; validate whether customers will actually use it.",
+      "Every customer request must be built.",
+      "Requests from customers are always more valuable than internal ideas.",
+      "Requests should be ignored until a survey confirms them."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Assuming that a request equals value is a common mistake. People ask for things they will not use; small experiments show what really helps.",
+    "section": "Product value and outcomes"
+  },
+  {
+    "id": 203,
+    "area": "Product Value",
+    "type": "single",
+    "text": "What does a high Net Promoter Score tell the Product Owner?",
+    "options": [
+      "That the product has some value for customers – but not which features create it.",
+      "Exactly which features to build next.",
+      "That the Definition of Done is strict enough.",
+      "That the team's velocity is high."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Satisfaction surveys and NPS are lagging, aggregate measures. They show that value exists, not where it comes from.",
+    "section": "Product value and outcomes"
+  },
+  {
+    "id": 204,
+    "area": "Product Value",
+    "type": "single",
+    "text": "How can a Product Owner best find out whether there is more value to pursue?",
+    "options": [
+      "Observe users and interview them about what they cannot yet achieve – the satisfaction gap.",
+      "Count the remaining items in the Product Backlog.",
+      "Ask the Developers which features are fun to build.",
+      "Compare velocity with other teams."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The satisfaction gap between the experience customers have and the one they want shows Unrealized Value. Interviews allow follow-up questions that surveys do not.",
+    "section": "Product value and outcomes"
+  },
+  {
+    "id": 205,
+    "area": "Product Value",
+    "type": "tf",
+    "text": "Adding more Developers to a team is a reliable way to deliver value faster.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Onboarding and reorganisation usually slow a team down at first. Adding people is a common mistake when seeking more value.",
+    "section": "Product value and outcomes"
+  },
+  {
+    "id": 206,
+    "area": "Product Backlog Management",
+    "type": "single",
+    "text": "Which is the best Product Goal?",
+    "options": [
+      "Within six months, half of our users complete their tax return online without calling support.",
+      "Build the login page, the upload page and the report page.",
+      "Keep the Developers busy for the next year.",
+      "Implement all items in the Product Backlog."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A good Product Goal is aligned with the vision, clear, outcome-oriented and measurable. A feature list or «do everything» is not.",
+    "section": "Product Goal and what belongs in the backlog"
+  },
+  {
+    "id": 207,
+    "area": "Product Backlog Management",
+    "type": "single",
+    "text": "A stakeholder brings a detailed technical solution and wants it added to the Product Backlog. What is the best approach for the Product Owner?",
+    "options": [
+      "Understand the underlying problem and bring that to the Developers, who can propose how to solve it.",
+      "Add the solution exactly as described.",
+      "Reject it because stakeholders may not make proposals.",
+      "Ask the Scrum Master to estimate it."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Bringing problems instead of ready-made solutions gives more perspectives and gives the Developers ownership of the how.",
+    "section": "Product Goal and what belongs in the backlog"
+  },
+  {
+    "id": 208,
+    "area": "Product Backlog Management",
+    "type": "single",
+    "text": "Some items have been in the Product Backlog for two years without ever reaching the top. What should the Product Owner do?",
+    "options": [
+      "Check with stakeholders whether they are still needed, and remove them if not.",
+      "Move them to the top so they are finally done.",
+      "Keep them – deleting backlog items is not allowed.",
+      "Ask the Developers to do them in their spare time."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A lean Product Backlog is easier to understand. Long-standing items should be reviewed for relevance.",
+    "section": "Product Goal and what belongs in the backlog"
+  },
+  {
+    "id": 209,
+    "area": "Product Backlog Management",
+    "type": "single",
+    "text": "Why should large Product Backlog items be broken down?",
+    "options": [
+      "Smaller slices of value are easier to understand, more likely to be Done in one Sprint, give faster feedback and can be ordered separately.",
+      "Because Scrum requires every item to be one day of work.",
+      "So that more items can be counted as progress.",
+      "So that each Developer gets an item of their own."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Splitting creates shared understanding and flexibility; the Product Owner can deliver the most valuable slice first.",
+    "section": "Product Goal and what belongs in the backlog"
+  },
+  {
+    "id": 210,
+    "area": "Forecasting and Release Planning",
+    "type": "single",
+    "text": "A burn-down chart for the release has stayed flat for three Sprints. What can you conclude?",
+    "options": [
+      "Not much on its own: the team may have finished nothing, or finished as much work as was added to the scope.",
+      "The team has finished nothing.",
+      "The team is working at its maximum velocity.",
+      "The Product Owner has stopped refining."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A burn-down hides scope changes. A burn-up chart with a separate scope line shows whether work was completed and scope grew at the same time.",
+    "section": "Forecasting and release planning"
+  },
+  {
+    "id": 211,
+    "area": "Forecasting and Release Planning",
+    "type": "single",
+    "text": "How should a product roadmap be used in Scrum?",
+    "options": [
+      "As a flexible, deliberately incomplete picture of direction, goals and opportunities that changes as the team learns.",
+      "As a fixed plan of content and dates for the next year.",
+      "As a replacement for the Product Backlog.",
+      "As a contract with stakeholders."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Used as a visual project plan with fixed scope and dates, a roadmap becomes an anti-pattern.",
+    "section": "Forecasting and release planning"
+  },
+  {
+    "id": 212,
+    "area": "Forecasting and Release Planning",
+    "type": "single",
+    "text": "Which forecast expresses uncertainty most clearly?",
+    "options": [
+      "«85 % chance by 12 March, 50 % chance by 28 February.»",
+      "«We will be done on 1 March.»",
+      "«We need exactly 240 story points.»",
+      "«About two months, as promised.»"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A probabilistic forecast, usually based on historical data and Monte Carlo simulation, states the likelihood of different dates.",
+    "section": "Forecasting and release planning"
+  },
+  {
+    "id": 213,
+    "area": "Forecasting and Release Planning",
+    "type": "single",
+    "text": "Where should release planning start?",
+    "options": [
+      "With the why: which outcomes the release should achieve for customers.",
+      "With a list of all features to build.",
+      "With the release date set by management.",
+      "With the velocity of the team."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Release planning starts from the value to be created – the Unrealized Value or satisfaction gap – and then asks what to include, when, and how to measure success.",
+    "section": "Forecasting and release planning"
+  },
+  {
+    "id": 214,
+    "area": "Stakeholders & Customers",
+    "type": "single",
+    "text": "Who in the Scrum Team is responsible for collaborating with stakeholders?",
+    "options": [
+      "The whole Scrum Team.",
+      "Only the Product Owner.",
+      "Only the Scrum Master.",
+      "Only the Developers."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Stakeholder collaboration is a whole-team effort; the Product Owner remains accountable for the Product Backlog.",
+    "section": "Stakeholders and customers"
+  },
+  {
+    "id": 215,
+    "area": "Stakeholders & Customers",
+    "type": "multi",
+    "text": "Which groups count as stakeholders? (Choose three.)",
+    "options": [
+      "Customers and users.",
+      "Internal functions such as finance or compliance.",
+      "Partners such as suppliers.",
+      "Only people who attend the Sprint Review.",
+      "Only the people who pay for the product."
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Stakeholders are everyone affected by the product's outcome who cares about its success: customers, internal stakeholders, partners and influencers.",
+    "section": "Stakeholders and customers"
+  },
+  {
+    "id": 216,
+    "area": "Stakeholders & Customers",
+    "type": "single",
+    "text": "Stakeholders want a firm release date and a fixed feature list. What is the best response?",
+    "options": [
+      "Explain that complex work is discovered step by step, offer frequent delivery and inspection at each Sprint Review, and share forecasts clearly marked as estimates.",
+      "Promise the date and the list to keep them satisfied.",
+      "Refuse to give any information about the future.",
+      "Ask the Developers to work overtime to meet the date."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Scrum delivers value early and often and makes progress visible. Forecasts and roadmaps help, but they are estimates, not promises.",
+    "section": "Stakeholders and customers"
   }
 ];

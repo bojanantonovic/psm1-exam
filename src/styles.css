@@ -16,7 +16,7 @@
   --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
-html { font-size: 150%; } /* 50 % larger than the browser default; everything else scales in em/rem */
+html { font-size: 135%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* 35 % larger than the browser default; everything else scales in em/rem */
 body {
   font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
   line-height: 1.5;
@@ -119,3 +119,37 @@ select { font-family: var(--sans); padding: 0.25em; }
 .score-value { font-size: 2.4em; font-weight: bold; margin: 0; color: var(--brown); }
 .bar { display: inline-block; width: 6em; height: 0.6em; background: #e5e9ef; border-radius: 3px; vertical-align: middle; overflow: hidden; }
 .bar-fill { display: block; height: 100%; background: var(--green); }
+
+/* Touch and tablet */
+input[type="radio"], input[type="checkbox"] { width: 1.05em; height: 1.05em; flex: none; accent-color: var(--blue); }
+button, select { min-height: 44px; }
+.option { min-height: 44px; align-items: center; }
+.option input { margin-top: 0; }
+.cell { min-height: 2em; display: inline-flex; align-items: center; justify-content: center; }
+img, table { max-width: 100%; }
+
+/* iPad portrait and smaller tablets */
+@media (max-width: 1024px) {
+  html { font-size: 125%; }
+  main, .colophon { max-width: none; padding-left: 4vw; padding-right: 4vw; }
+  .masthead { padding-left: 4vw; padding-right: 4vw; }
+  .navigator { gap: 0.4em; }
+  .cell { min-width: 2.6em; min-height: 2.4em; font-size: 0.85em; }
+  table.facts th { width: 40%; }
+}
+
+/* Phones and iPad split view */
+@media (max-width: 640px) {
+  html { font-size: 112%; }
+  .exam-bar { flex-wrap: wrap; gap: 0.4em 1em; }
+  .actions { flex-direction: column-reverse; }
+  .actions button { width: 100%; }
+  .field-row { max-width: none; }
+  .legend { font-size: 0.78em; }
+  .question-card { padding: 0.7em 0.8em; }
+}
+
+@media (hover: none) {
+  button:hover:not(:disabled), tr.clickable:hover td { background: inherit; }
+  button.primary:hover { background: var(--accent); }
+}

@@ -26,6 +26,11 @@ Build for a static web server: `npx ng build --base-href ./` – the result is i
 
 Questions: `src/app/questions.ts`. Independent practice app, not affiliated with Scrum.org.
 
+## Online
+
+Every push to `main` builds the app and deploys it to GitHub Pages (workflow `.github/workflows/deploy.yml`):
+https://bojanantonovic.github.io/psm1-exam/
+
 ## License
 
 The explanations in `src/app/questions.ts` are adapted from «The Scrum Guide» (2020) by Ken Schwaber and Jeff Sutherland,

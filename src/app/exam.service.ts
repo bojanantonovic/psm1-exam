@@ -1,15 +1,16 @@
 import { Injectable, Signal, WritableSignal, computed, signal } from '@angular/core';
 
 import { AreaResult, ExamItem, ExamSettings, Phase, Question } from './question.model';
-import { QUESTIONS } from './questions';
+import { BANK } from './bank';
+import { EXAM } from './exam.config';
 
-const SETTINGS_KEY: string = 'psm1-exam-settings';
-export const PASS_MARK: number = 0.85;
+const SETTINGS_KEY: string = `${EXAM.badge.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-exam-settings`;
+export const PASS_MARK: number = EXAM.passMark;
 
 const DEFAULT_SETTINGS: ExamSettings = {
   instantFeedback: true,
-  questionCount: 80,
-  timeLimitMinutes: 60,
+  questionCount: EXAM.questionCount,
+  timeLimitMinutes: EXAM.timeLimitMinutes,
   shuffle: true,
 };
 
@@ -40,7 +41,7 @@ export class ExamService {
   readonly revealed: WritableSignal<ReadonlySet<number>> = signal<ReadonlySet<number>>(new Set());
   readonly bookmarks: WritableSignal<ReadonlySet<number>> = signal<ReadonlySet<number>>(new Set());
   readonly remainingSeconds: WritableSignal<number> = signal<number>(0);
-  readonly poolSize: number = QUESTIONS.length;
+  readonly poolSize: number = BANK.length;
 
   readonly current: Signal<ExamItem | undefined> = computed((): ExamItem | undefined => this.items()[this.currentIndex()]);
   readonly answeredCount: Signal<number> = computed((): number => this.answers().size);
@@ -62,7 +63,7 @@ export class ExamService {
       }
       results.set(item.question.area, entry);
     });
-    const order: string[] = [...new Set(QUESTIONS.map((question: Question) => question.area))];
+    const order: string[] = [...new Set(BANK.map((question: Question) => question.area))];
     return [...results.entries()]
       .sort(([first], [second]) => order.indexOf(first) - order.indexOf(second))
       .map(([area, entry]): AreaResult => ({ area, correct: entry.correct, total: entry.total }));
@@ -83,7 +84,7 @@ export class ExamService {
 
   start(): void {
     const settings: ExamSettings = this.settings();
-    const pool: readonly Question[] = settings.shuffle ? shuffled(QUESTIONS) : QUESTIONS;
+    const pool: readonly Question[] = settings.shuffle ? shuffled(BANK) : BANK;
     const chosen: Question[] = pool.slice(0, Math.min(settings.questionCount, pool.length));
     this.items.set(chosen.map((question: Question): ExamItem => ({
       question,

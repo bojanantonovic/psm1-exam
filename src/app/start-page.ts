@@ -2,13 +2,15 @@ import { Component, inject } from '@angular/core';
 
 import { ExamService, PASS_MARK } from './exam.service';
 import { ExamSettings } from './question.model';
+import { EXAM } from './exam.config';
+import { ExamConfig } from './exam-config.model';
 
 @Component({
   selector: 'app-start-page',
   template: `
-    <h1>Professional Scrum Master I – practice exam</h1>
+    <h1>{{ config.title }} – practice exam</h1>
     <p>
-      The exam simulates the real assessment: multiple choice, multiple answer and true/false questions,
+      The exam simulates the real assessment: {{ config.formats }},
       a time limit, bookmarks and free navigation between the questions.
     </p>
 
@@ -49,8 +51,7 @@ import { ExamSettings } from './question.model';
     </div>
 
     <div class="exam">
-      <p><strong>Exam tip.</strong> In the real assessment the 60 minutes are tight for 80 questions:
-      answer quickly, bookmark what you are unsure about and use the remaining time for the bookmarks.</p>
+      <p><strong>Exam tip.</strong> {{ config.tip }}</p>
     </div>
 
     <p><button type="button" class="primary" (click)="exam.start()">Start exam</button></p>
@@ -59,8 +60,9 @@ import { ExamSettings } from './question.model';
 export class StartPage {
   protected readonly exam: ExamService = inject(ExamService);
   protected readonly passMarkPercent: number = Math.round(PASS_MARK * 100);
-  protected readonly questionCounts: readonly number[] = [20, 40, 80];
-  protected readonly timeLimits: readonly number[] = [0, 15, 30, 60];
+  protected readonly config: ExamConfig = EXAM;
+  protected readonly questionCounts: readonly number[] = EXAM.questionCounts;
+  protected readonly timeLimits: readonly number[] = EXAM.timeLimits;
 
   protected timeLimitText(): string {
     const minutes: number = this.exam.settings().timeLimitMinutes;

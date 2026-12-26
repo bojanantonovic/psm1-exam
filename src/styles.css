@@ -42,7 +42,7 @@ a { color: var(--blue); }
   font-family: var(--sans); font-size: 0.72em; font-weight: bold; color: #fff;
   background: var(--accent); padding: 0.1em 0.45em; border-radius: 3px; white-space: nowrap;
 }
-.badge.psm { background: #1d5fa8; font-size: 0.85em; }
+.badge.exam-badge { font-size: 0.85em; }
 .badge.area { background: var(--brown); }
 
 table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.9em; }

@@ -1,6 +1,8 @@
 import { Component, inject } from '@angular/core';
 
 import { ExamService } from './exam.service';
+import { EXAM } from './exam.config';
+import { ExamConfig } from './exam-config.model';
 import { StartPage } from './start-page';
 import { ExamPage } from './exam-page';
 import { ReviewPage } from './review-page';
@@ -11,7 +13,7 @@ import { ResultPage } from './result-page';
   imports: [StartPage, ExamPage, ReviewPage, ResultPage],
   template: `
     <header class="masthead">
-      <span class="badge psm">PSM I</span>
+      <span class="badge exam-badge" [style.background]="config.badgeColor">{{ config.badge }}</span>
       <span class="masthead-title">Practice Exam</span>
     </header>
     <main>
@@ -22,12 +24,10 @@ import { ResultPage } from './result-page';
         @case ('result') { <app-result-page /> }
       }
     </main>
-    <footer class="colophon">
-      Independent practice app, not affiliated with or endorsed by Scrum.org. Questions written for this app;
-      explanations draw on «The Scrum Guide» (2020) by Ken Schwaber and Jeff Sutherland, licensed CC BY-SA 4.0.
-    </footer>
+    <footer class="colophon">{{ config.colophon }}</footer>
   `,
 })
 export class App {
   protected readonly exam: ExamService = inject(ExamService);
+  protected readonly config: ExamConfig = EXAM;
 }

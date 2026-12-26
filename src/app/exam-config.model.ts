@@ -8,6 +8,8 @@ export interface ExamConfig {
   readonly questionCount: number;
   readonly timeLimitMinutes: number;
   readonly passMark: number;
+  /** Focus areas in display order; if missing, the order of first appearance in the question bank. */
+  readonly areas?: readonly string[];
   /** Question types used by the real exam. */
   readonly formats: string;
   readonly questionCounts: readonly number[];

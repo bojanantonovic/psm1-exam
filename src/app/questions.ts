@@ -7,7 +7,7 @@ import { Question } from './question.model';
 export const QUESTIONS: readonly Question[] = [
   // ---------------------------------------------------------------- Scrum theory
   {
-    id: 1, area: 'Scrum Theory', type: 'single',
+    id: 1, area: 'Empiricism', type: 'single',
     text: 'Scrum is founded on empiricism. What does empiricism assert?',
     options: [
       'Knowledge comes from experience and making decisions based on what is observed.',
@@ -20,7 +20,7 @@ export const QUESTIONS: readonly Question[] = [
     section: 'Empiricism',
   },
   {
-    id: 2, area: 'Scrum Theory', type: 'multi',
+    id: 2, area: 'Empiricism', type: 'multi',
     text: 'What are the three pillars of empirical process control in Scrum? (Choose three.)',
     options: ['Transparency', 'Inspection', 'Adaptation', 'Planning', 'Commitment'],
     correct: [0, 1, 2],
@@ -28,7 +28,7 @@ export const QUESTIONS: readonly Question[] = [
     section: 'Empiricism',
   },
   {
-    id: 3, area: 'Scrum Theory', type: 'tf',
+    id: 3, area: 'Empiricism', type: 'tf',
     text: 'Scrum is a methodology that prescribes all the practices a team needs to build a product.',
     options: ['True', 'False'],
     correct: [1],
@@ -36,7 +36,7 @@ export const QUESTIONS: readonly Question[] = [
     section: 'What Scrum is – and is not',
   },
   {
-    id: 4, area: 'Scrum Theory', type: 'single',
+    id: 4, area: 'Empiricism', type: 'single',
     text: 'Besides empiricism, which way of thinking does Scrum explicitly build on?',
     options: ['Lean thinking', 'Six Sigma', 'Critical chain', 'Design by contract'],
     correct: [0],
@@ -44,7 +44,7 @@ export const QUESTIONS: readonly Question[] = [
     section: 'Lean thinking',
   },
   {
-    id: 5, area: 'Scrum Theory', type: 'single',
+    id: 5, area: 'Empiricism', type: 'single',
     text: 'What happens to inspection when the work is not transparent?',
     options: [
       'Inspection becomes misleading and can lead to decisions that diminish value and increase risk.',
@@ -57,7 +57,7 @@ export const QUESTIONS: readonly Question[] = [
     section: 'Empiricism',
   },
   {
-    id: 6, area: 'Scrum Theory', type: 'single',
+    id: 6, area: 'Empiricism', type: 'single',
     text: 'When must an adjustment be made in Scrum?',
     options: [
       'As soon as possible, when any aspect of a process deviates outside acceptable limits or the product is unacceptable.',
@@ -70,7 +70,7 @@ export const QUESTIONS: readonly Question[] = [
     section: 'Empiricism',
   },
   {
-    id: 7, area: 'Scrum Theory', type: 'single',
+    id: 7, area: 'Empiricism', type: 'single',
     text: 'For which kind of problem is Scrum best suited?',
     options: [
       'Complex problems, where more is unknown than known.',
@@ -83,7 +83,7 @@ export const QUESTIONS: readonly Question[] = [
     section: 'What Scrum is – and is not',
   },
   {
-    id: 8, area: 'Scrum Theory', type: 'multi',
+    id: 8, area: 'Empiricism', type: 'multi',
     text: 'Which Scrum events are formal opportunities to inspect and adapt? (Choose all that apply – choose four.)',
     options: ['Sprint Planning', 'Daily Scrum', 'Sprint Review', 'Sprint Retrospective', 'Release Planning'],
     correct: [0, 1, 2, 3],
@@ -481,7 +481,7 @@ export const QUESTIONS: readonly Question[] = [
     section: 'Sprint Backlog and Sprint Goal',
   },
   {
-    id: 45, area: 'Events', type: 'single',
+    id: 45, area: 'Product Backlog Management', type: 'single',
     text: 'Product Backlog refinement is …',
     options: [
       'an ongoing activity to add details such as a description, order and size.',
@@ -494,7 +494,7 @@ export const QUESTIONS: readonly Question[] = [
     section: 'Product Backlog refinement',
   },
   {
-    id: 46, area: 'Events', type: 'single',
+    id: 46, area: 'Product Backlog Management', type: 'single',
     text: 'Who is responsible for the sizing of Product Backlog items?',
     options: [
       'The Developers who will be doing the work.',
@@ -856,7 +856,7 @@ export const QUESTIONS: readonly Question[] = [
 
   // ---------------------------------------------------------------- Facilitation & coaching
   {
-    id: 75, area: 'Facilitation & Coaching', type: 'single',
+    id: 75, area: 'Facilitation', type: 'single',
     text: 'What is the main goal of facilitation by the Scrum Master?',
     options: [
       'Helping a group achieve its purpose and make decisions that it owns.',
@@ -869,7 +869,7 @@ export const QUESTIONS: readonly Question[] = [
     section: 'Facilitation',
   },
   {
-    id: 76, area: 'Facilitation & Coaching', type: 'multi',
+    id: 76, area: 'Coaching', type: 'multi',
     text: 'Which stances can a Scrum Master take? (Choose three.)',
     options: ['Coach', 'Teacher', 'Facilitator', 'Project manager', 'Line manager'],
     correct: [0, 1, 2],
@@ -877,7 +877,7 @@ export const QUESTIONS: readonly Question[] = [
     section: 'Coaching, teaching and mentoring',
   },
   {
-    id: 77, area: 'Facilitation & Coaching', type: 'single',
+    id: 77, area: 'Coaching', type: 'single',
     text: 'A new Developer does not understand why the team uses a Definition of Done. Which stance fits best?',
     options: ['Teaching', 'Coaching with open questions only', 'Facilitating a workshop with stakeholders', 'Removing an impediment'],
     correct: [0],
@@ -885,7 +885,7 @@ export const QUESTIONS: readonly Question[] = [
     section: 'Coaching, teaching and mentoring',
   },
   {
-    id: 78, area: 'Facilitation & Coaching', type: 'single',
+    id: 78, area: 'Coaching', type: 'single',
     text: 'The Scrum Master is described as a …',
     options: ['true leader who serves the Scrum Team and the larger organisation', 'project manager of the Scrum Team', 'technical lead of the Developers', 'deputy of the Product Owner'],
     correct: [0],
@@ -893,7 +893,7 @@ export const QUESTIONS: readonly Question[] = [
     section: 'Scrum Master',
   },
   {
-    id: 79, area: 'Facilitation & Coaching', type: 'single',
+    id: 79, area: 'Facilitation', type: 'single',
     text: 'The Developers ask the Scrum Master to facilitate their Daily Scrum. What is true?',
     options: [
       'The Scrum Master ensures it takes place and may teach the team to hold it, but the Daily Scrum belongs to the Developers.',
@@ -1039,7 +1039,7 @@ export const QUESTIONS: readonly Question[] = [
 
   // ---------------------------------------------------------------- Forecasting
   {
-    id: 92, area: 'Forecasting & Release Planning', type: 'single',
+    id: 92, area: 'Forecasting and Release Planning', type: 'single',
     text: 'Which practices may be used to forecast progress in Scrum?',
     options: [
       'Burn-downs, burn-ups or cumulative flows – they do not replace empiricism.',
@@ -1052,7 +1052,7 @@ export const QUESTIONS: readonly Question[] = [
     section: 'Forecasting and release planning',
   },
   {
-    id: 93, area: 'Forecasting & Release Planning', type: 'single',
+    id: 93, area: 'Forecasting and Release Planning', type: 'single',
     text: 'In complex environments, what is known about the future?',
     options: [
       'Only what has already happened may be used for forward-looking decision making.',
@@ -1065,7 +1065,7 @@ export const QUESTIONS: readonly Question[] = [
     section: 'Forecasting and release planning',
   },
   {
-    id: 94, area: 'Forecasting & Release Planning', type: 'single',
+    id: 94, area: 'Forecasting and Release Planning', type: 'single',
     text: 'Velocity is best used …',
     options: [
       'by the Scrum Team as an aid for its own forecasts.',
@@ -1078,7 +1078,7 @@ export const QUESTIONS: readonly Question[] = [
     section: 'Forecasting and release planning',
   },
   {
-    id: 95, area: 'Forecasting & Release Planning', type: 'tf',
+    id: 95, area: 'Forecasting and Release Planning', type: 'tf',
     text: 'Scrum requires a release plan before the first Sprint starts.',
     options: ['True', 'False'],
     correct: [1],
@@ -1086,7 +1086,7 @@ export const QUESTIONS: readonly Question[] = [
     section: 'Forecasting and release planning',
   },
   {
-    id: 96, area: 'Forecasting & Release Planning', type: 'single',
+    id: 96, area: 'Forecasting and Release Planning', type: 'single',
     text: 'Who tracks the total work remaining toward the Product Goal?',
     options: ['The Product Owner, at least for every Sprint Review', 'The Scrum Master daily', 'The Developers hourly', 'Management at the end of the project'],
     correct: [0],
@@ -1150,7 +1150,7 @@ export const QUESTIONS: readonly Question[] = [
 
   // ---------------------------------------------------------------- Scaling and practice
   {
-    id: 101, area: 'Scaling', type: 'single',
+    id: 101, area: 'Scrum Team', type: 'single',
     text: 'Scrum Teams become too large. What does the Scrum Guide recommend?',
     options: [
       'Reorganise into multiple cohesive Scrum Teams, each focused on the same product.',
@@ -1163,7 +1163,7 @@ export const QUESTIONS: readonly Question[] = [
     section: 'Several teams on one product',
   },
   {
-    id: 102, area: 'Scaling', type: 'single',
+    id: 102, area: 'Done', type: 'single',
     text: 'Multiple Scrum Teams work on one product. When must their work be integrated?',
     options: [
       'Continuously, so that the Increment meets the Definition of Done at least every Sprint.',
@@ -1189,7 +1189,7 @@ export const QUESTIONS: readonly Question[] = [
     section: 'Combining accountabilities',
   },
   {
-    id: 104, area: 'Scrum Theory', type: 'single',
+    id: 104, area: 'Empiricism', type: 'single',
     text: 'A team modifies Scrum by dropping the Sprint Retrospective. What is the result?',
     options: [
       'It is no longer Scrum; the framework is immutable, though Scrum can be used with other practices.',
@@ -1296,7 +1296,7 @@ export const QUESTIONS: readonly Question[] = [
     section: 'Sprint Backlog and Sprint Goal',
   },
   {
-    id: 113, area: 'Scrum Theory', type: 'single',
+    id: 113, area: 'Empiricism', type: 'single',
     text: 'Which statement about Scrum and other practices is correct?',
     options: [
       'Various processes, techniques and methods can be employed within the framework.',
@@ -1309,7 +1309,7 @@ export const QUESTIONS: readonly Question[] = [
     section: 'What Scrum is – and is not',
   },
   {
-    id: 114, area: 'Facilitation & Coaching', type: 'single',
+    id: 114, area: 'Facilitation', type: 'single',
     text: 'In the Sprint Retrospective nobody speaks openly. What can the Scrum Master do?',
     options: [
       'Use facilitation techniques that create safety and let everyone contribute, and address the lack of openness.',
@@ -1335,7 +1335,7 @@ export const QUESTIONS: readonly Question[] = [
     section: 'Evidence-Based Management',
   },
   {
-    id: 116, area: 'Forecasting & Release Planning', type: 'single',
+    id: 116, area: 'Forecasting and Release Planning', type: 'single',
     text: 'The Product Owner is asked for a fixed date and scope one year in advance. What is the most appropriate approach?',
     options: [
       'Give a forecast based on past progress, communicate its uncertainty and update it every Sprint.',

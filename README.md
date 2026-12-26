@@ -2,7 +2,9 @@
 
 Practice app for the Professional Scrum Master I assessment, in the look of the e-book «Professional Scrum Master I».
 
-- 120 original questions (single choice, multiple answer, true/false); each run draws 80 (or 20/40)
+- 273 questions: 180 situation questions written for this app (single choice, multiple answer, true/false) and 93 term questions generated from the refresher of the book series; each run draws 80 (or 20/40)
+- Grouped by the 13 focus areas of the Scrum.org result email (Empiricism … Stakeholders & Customers)
+- Focus-area practice: tick the areas to practise, or press «My weak areas» – the app sums up your results per area over all finished exams on the device
 - 60-minute timer, bookmarks, free navigation, review list, result by focus area, 85 % pass mark
 - Default: the correct answer and an explanation appear right after each question; switch it off on the start page for a realistic exam
 

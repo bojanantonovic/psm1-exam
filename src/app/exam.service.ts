@@ -1,10 +1,12 @@
 import { Injectable, Signal, WritableSignal, computed, signal } from '@angular/core';
 
-import { AreaResult, ExamItem, ExamSettings, Phase, Question } from './question.model';
+import { AreaHistory, AreaResult, ExamItem, ExamSettings, Phase, Question } from './question.model';
 import { BANK } from './bank';
 import { EXAM } from './exam.config';
 
-const SETTINGS_KEY: string = `${EXAM.badge.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-exam-settings`;
+const STORAGE_PREFIX: string = `${EXAM.badge.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-exam`;
+const SETTINGS_KEY: string = `${STORAGE_PREFIX}-settings`;
+const HISTORY_KEY: string = `${STORAGE_PREFIX}-history`;
 export const PASS_MARK: number = EXAM.passMark;
 
 const DEFAULT_SETTINGS: ExamSettings = {
@@ -12,7 +14,11 @@ const DEFAULT_SETTINGS: ExamSettings = {
   questionCount: EXAM.questionCount,
   timeLimitMinutes: EXAM.timeLimitMinutes,
   shuffle: true,
+  focusAreas: [],
 };
+
+/** Focus areas in display order. */
+export const AREAS: readonly string[] = EXAM.areas ?? [...new Set(BANK.map((question: Question) => question.area))];
 
 function shuffled<T>(items: readonly T[]): T[] {
   const copy: T[] = [...items];
@@ -41,7 +47,21 @@ export class ExamService {
   readonly revealed: WritableSignal<ReadonlySet<number>> = signal<ReadonlySet<number>>(new Set());
   readonly bookmarks: WritableSignal<ReadonlySet<number>> = signal<ReadonlySet<number>>(new Set());
   readonly remainingSeconds: WritableSignal<number> = signal<number>(0);
-  readonly poolSize: number = BANK.length;
+  readonly history: WritableSignal<AreaHistory> = signal<AreaHistory>(this.loadHistory());
+
+  /** The questions of the selected focus areas, or all questions. */
+  readonly pool: Signal<readonly Question[]> = computed((): readonly Question[] => {
+    const focus: readonly string[] = this.settings().focusAreas.filter((area: string) => AREAS.includes(area));
+    return focus.length === 0 ? BANK : BANK.filter((question: Question) => focus.includes(question.area));
+  });
+  readonly poolSize: Signal<number> = computed((): number => this.pool().length);
+  /** Areas whose share of correct answers over all finished exams is below the pass mark. */
+  readonly weakAreas: Signal<readonly string[]> = computed((): readonly string[] =>
+    AREAS.filter((area: string) => {
+      const entry: { correct: number; total: number } | undefined = this.history()[area];
+      return !!entry && entry.total > 0 && entry.correct / entry.total < PASS_MARK;
+    }),
+  );
 
   readonly current: Signal<ExamItem | undefined> = computed((): ExamItem | undefined => this.items()[this.currentIndex()]);
   readonly answeredCount: Signal<number> = computed((): number => this.answers().size);
@@ -63,28 +83,24 @@ export class ExamService {
       }
       results.set(item.question.area, entry);
     });
-    const order: string[] = [...new Set(BANK.map((question: Question) => question.area))];
     return [...results.entries()]
-      .sort(([first], [second]) => order.indexOf(first) - order.indexOf(second))
+      .sort(([first], [second]) => AREAS.indexOf(first) - AREAS.indexOf(second))
       .map(([area, entry]): AreaResult => ({ area, correct: entry.correct, total: entry.total }));
   });
 
   private timerHandle: ReturnType<typeof setInterval> | undefined;
   private deadline: number = 0;
+  private recorded: boolean = false;
 
   updateSettings(changes: Partial<ExamSettings>): void {
     const next: ExamSettings = { ...this.settings(), ...changes };
     this.settings.set(next);
-    try {
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
-    } catch {
-      // storage may be unavailable; the setting then lasts for this visit only
-    }
+    this.store(SETTINGS_KEY, next);
   }
 
   start(): void {
     const settings: ExamSettings = this.settings();
-    const pool: readonly Question[] = settings.shuffle ? shuffled(BANK) : BANK;
+    const pool: readonly Question[] = settings.shuffle ? shuffled(this.pool()) : this.pool();
     const chosen: Question[] = pool.slice(0, Math.min(settings.questionCount, pool.length));
     this.items.set(chosen.map((question: Question): ExamItem => ({
       question,
@@ -96,6 +112,7 @@ export class ExamService {
     this.revealed.set(new Set());
     this.bookmarks.set(new Set());
     this.currentIndex.set(0);
+    this.recorded = false;
     this.phase.set('exam');
     this.startTimer(settings.timeLimitMinutes);
   }
@@ -156,6 +173,7 @@ export class ExamService {
 
   finish(): void {
     this.stopTimer();
+    this.recordHistory();
     this.phase.set('result');
     window.scrollTo({ top: 0 });
   }
@@ -163,6 +181,42 @@ export class ExamService {
   restart(): void {
     this.stopTimer();
     this.phase.set('start');
+  }
+
+  resetHistory(): void {
+    this.history.set({});
+    this.store(HISTORY_KEY, {});
+  }
+
+  private recordHistory(): void {
+    if (this.recorded) {
+      return;
+    }
+    this.recorded = true;
+    const next: Record<string, { correct: number; total: number }> = { ...this.history() };
+    for (const row of this.areaResults()) {
+      const entry: { correct: number; total: number } = next[row.area] ?? { correct: 0, total: 0 };
+      next[row.area] = { correct: entry.correct + row.correct, total: entry.total + row.total };
+    }
+    this.history.set(next);
+    this.store(HISTORY_KEY, next);
+  }
+
+  private store(key: string, value: unknown): void {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // storage may be unavailable; the data then last for this visit only
+    }
+  }
+
+  private loadHistory(): AreaHistory {
+    try {
+      const stored: string | null = localStorage.getItem(HISTORY_KEY);
+      return stored ? (JSON.parse(stored) as AreaHistory) : {};
+    } catch {
+      return {};
+    }
   }
 
   private startTimer(minutes: number): void {

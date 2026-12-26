@@ -20,6 +20,10 @@ interface ResultRow {
         {{ exam.passed() ? 'Passed' : 'Not passed' }} (pass mark {{ passMarkPercent }} %)</p>
     </div>
 
+    @if (exam.settings().focusAreas.length > 0) {
+      <p><small>Practice limited to: {{ exam.settings().focusAreas.join(', ') }}.</small></p>
+    }
+
     <h2>By focus area</h2>
     <table>
       <thead><tr><th>Area</th><th>Correct</th><th>Share</th></tr></thead>

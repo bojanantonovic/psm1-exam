@@ -22,6 +22,8 @@ export interface ExamSettings {
   readonly questionCount: number;
   readonly timeLimitMinutes: number;
   readonly shuffle: boolean;
+  /** Areas to practise; empty means all areas. */
+  readonly focusAreas: readonly string[];
 }
 
 export type Phase = 'start' | 'exam' | 'review' | 'result';
@@ -31,3 +33,6 @@ export interface AreaResult {
   readonly correct: number;
   readonly total: number;
 }
+
+/** Answers per area, summed over all finished exams on this device. */
+export type AreaHistory = Readonly<Record<string, { readonly correct: number; readonly total: number }>>;

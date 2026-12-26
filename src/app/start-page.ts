@@ -1,7 +1,8 @@
 import { Component, inject } from '@angular/core';
 
-import { ExamService, PASS_MARK } from './exam.service';
-import { ExamSettings } from './question.model';
+import { AREAS, ExamService, PASS_MARK } from './exam.service';
+import { BANK } from './bank';
+import { ExamSettings, Question } from './question.model';
 import { EXAM } from './exam.config';
 import { ExamConfig } from './exam-config.model';
 
@@ -15,7 +16,7 @@ import { ExamConfig } from './exam-config.model';
     </p>
 
     <table class="facts">
-      <tr><th>Questions</th><td>{{ exam.settings().questionCount }} from a pool of {{ exam.poolSize }}</td></tr>
+      <tr><th>Questions</th><td>{{ questionsText() }}</td></tr>
       <tr><th>Time limit</th><td>{{ timeLimitText() }}</td></tr>
       <tr><th>Passing score</th><td>{{ passMarkPercent }} %</td></tr>
     </table>
@@ -50,6 +51,28 @@ import { ExamConfig } from './exam-config.model';
       </label>
     </div>
 
+    <h2>Focus areas</h2>
+    <p><small>Practise all areas, or only the ones you tick. «Your result» adds up all finished exams on this device;
+      areas below the pass mark count as weak.</small></p>
+    <div class="area-actions">
+      <button type="button" (click)="selectAll()" [class.selected]="allSelected()">All areas</button>
+      <button type="button" (click)="selectWeak()" [disabled]="exam.weakAreas().length === 0">My weak areas ({{ exam.weakAreas().length }})</button>
+      <button type="button" (click)="exam.resetHistory()" [disabled]="!hasHistory()">Reset my results</button>
+    </div>
+    <table class="areas">
+      <thead><tr><th></th><th>Area</th><th>Questions</th><th>Your result</th></tr></thead>
+      <tbody>
+        @for (area of areas; track area) {
+          <tr [class.weak]="isWeak(area)">
+            <td><input type="checkbox" [attr.aria-label]="area" [checked]="isChosen(area)" (change)="toggleArea(area)" /></td>
+            <td>{{ area }}</td>
+            <td>{{ areaSize(area) }}</td>
+            <td>{{ historyText(area) }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
     <div class="exam">
       <p><strong>Exam tip.</strong> {{ config.tip }}</p>
     </div>
@@ -63,6 +86,57 @@ export class StartPage {
   protected readonly config: ExamConfig = EXAM;
   protected readonly questionCounts: readonly number[] = EXAM.questionCounts;
   protected readonly timeLimits: readonly number[] = EXAM.timeLimits;
+  protected readonly areas: readonly string[] = AREAS;
+
+  protected questionsText(): string {
+    const count: number = Math.min(this.exam.settings().questionCount, this.exam.poolSize());
+    const scope: string = this.allSelected() ? '' : ` in ${this.exam.settings().focusAreas.length} selected area(s)`;
+    return `${count} from a pool of ${this.exam.poolSize()}${scope}`;
+  }
+
+  protected allSelected(): boolean {
+    return this.exam.settings().focusAreas.length === 0;
+  }
+
+  protected isChosen(area: string): boolean {
+    return this.allSelected() || this.exam.settings().focusAreas.includes(area);
+  }
+
+  protected isWeak(area: string): boolean {
+    return this.exam.weakAreas().includes(area);
+  }
+
+  protected areaSize(area: string): number {
+    return BANK.filter((question: Question) => question.area === area).length;
+  }
+
+  protected hasHistory(): boolean {
+    return Object.keys(this.exam.history()).length > 0;
+  }
+
+  protected historyText(area: string): string {
+    const entry: { correct: number; total: number } | undefined = this.exam.history()[area];
+    if (!entry || entry.total === 0) {
+      return '–';
+    }
+    return `${entry.correct} / ${entry.total} (${Math.round((entry.correct / entry.total) * 100)} %)`;
+  }
+
+  protected toggleArea(area: string): void {
+    const current: readonly string[] = this.allSelected() ? this.areas : this.exam.settings().focusAreas;
+    const next: string[] = current.includes(area)
+      ? current.filter((chosen: string) => chosen !== area)
+      : this.areas.filter((chosen: string) => chosen === area || current.includes(chosen));
+    this.exam.updateSettings({ focusAreas: next.length === this.areas.length || next.length === 0 ? [] : next });
+  }
+
+  protected selectAll(): void {
+    this.exam.updateSettings({ focusAreas: [] });
+  }
+
+  protected selectWeak(): void {
+    this.exam.updateSettings({ focusAreas: [...this.exam.weakAreas()] });
+  }
 
   protected timeLimitText(): string {
     const minutes: number = this.exam.settings().timeLimitMinutes;

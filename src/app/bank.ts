@@ -1,6 +1,7 @@
 import { Question } from './question.model';
 import { QUESTIONS } from './questions';
+import { FOCUS_QUESTIONS } from './focus-questions';
 import { GENERATED } from './generated';
 
 /** All questions: the hand-written situation questions first, then the term questions from the refresher. */
-export const BANK: readonly Question[] = [...QUESTIONS, ...GENERATED];
+export const BANK: readonly Question[] = [...QUESTIONS, ...FOCUS_QUESTIONS, ...GENERATED];

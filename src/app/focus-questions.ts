@@ -1,8 +1,9 @@
 import { Question } from './question.model';
 
 /**
- * Additional situation questions: weak focus areas (ids 121–180) and topics of the Scrum.org learning
- * series (from 181). Written for this app; generated from apps/banks/psm_focus.py and psm_series.py –
+ * Additional situation questions: weak focus areas (ids 121–180), topics of the Scrum.org learning series
+ * (181–216) and of the Scrum Master learning path (from 217). Written for this app; generated from
+ * apps/banks/psm_focus.py, psm_series.py and psm_pathway.py –
  * edit there and run apps/tools/make_focus.py.
  */
 export const FOCUS_QUESTIONS: readonly Question[] = [
@@ -1642,5 +1643,477 @@ export const FOCUS_QUESTIONS: readonly Question[] = [
     ],
     "explanation": "Scrum delivers value early and often and makes progress visible. Forecasts and roadmaps help, but they are estimates, not promises.",
     "section": "Stakeholders and customers"
+  },
+  {
+    "id": 217,
+    "area": "Empiricism",
+    "type": "single",
+    "text": "Which statement reflects the Agile Manifesto?",
+    "options": [
+      "Responding to change is valued more than following a plan, but plans still have value.",
+      "Plans and documentation have no value in agile work.",
+      "Contracts are forbidden in agile work.",
+      "Tools and processes are more important than people."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The manifesto values the items on the left more, without saying the items on the right are worthless.",
+    "section": "The Agile Manifesto"
+  },
+  {
+    "id": 218,
+    "area": "Empiricism",
+    "type": "single",
+    "text": "A team agrees on five improvements in every Retrospective, but nothing changes. What is the most likely cause?",
+    "options": [
+      "It changes too much at once; picking one significant change and tracking it works better.",
+      "The Retrospective is too short.",
+      "The Scrum Master should decide the improvements.",
+      "The team should stop holding Retrospectives."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Teams often get stuck by changing too much at once. One significant change at a time, made visible and checked regularly, leads to real adaptation.",
+    "section": "Sprint Retrospective"
+  },
+  {
+    "id": 219,
+    "area": "Scrum Values",
+    "type": "single",
+    "text": "How do the Scrum Values relate to empiricism?",
+    "options": [
+      "They create the trust and openness that transparency, inspection and adaptation need.",
+      "They replace the three pillars.",
+      "They apply only to the Scrum Master.",
+      "They are optional guidelines without link to empiricism."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The values were added to the Scrum Guide to bring the pillars to life: without openness and courage, problems stay hidden.",
+    "section": "The Scrum Values"
+  },
+  {
+    "id": 220,
+    "area": "Scrum Team",
+    "type": "single",
+    "text": "Why can it be a problem when the Scrum Master is also a Developer on the same team?",
+    "options": [
+      "Conflicts of interest: under deadline pressure the Scrum Master work for the team's effectiveness may be neglected.",
+      "The Scrum Guide forbids it.",
+      "A Scrum Master is not allowed to know the product.",
+      "Developers are not allowed to attend the Retrospective."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The Scrum Guide does not forbid combining accountabilities, but combining roles can create conflicts of interest.",
+    "section": "Combining accountabilities"
+  },
+  {
+    "id": 221,
+    "area": "Scrum Team",
+    "type": "tf",
+    "text": "A Scrum Master needs a strong technical background to be effective.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The Scrum Master enables the team; good questions and facilitation keep the team's own knowledge in use.",
+    "section": "Coaching, teaching and mentoring"
+  },
+  {
+    "id": 222,
+    "area": "Events",
+    "type": "single",
+    "text": "Someone claims: «There is no planning in Scrum.» What is correct?",
+    "options": [
+      "Planning happens in every event, lightly and often, because plans are expected to change.",
+      "Planning happens only in Sprint Planning.",
+      "Planning is done once at the start of the product.",
+      "Planning is the Scrum Master's job."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Sprint Planning, the Daily Scrum, the Sprint Review and the Retrospective all plan something, and refinement prepares future work.",
+    "section": "Sprint Planning"
+  },
+  {
+    "id": 223,
+    "area": "Events",
+    "type": "single",
+    "text": "What is the Sprint Review?",
+    "options": [
+      "A working session to inspect the outcome of the Sprint and adapt the Product Backlog; a demonstration can be part of it.",
+      "A demo of the finished features to management.",
+      "The event where stakeholders formally accept items.",
+      "A status report on the team's velocity."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Calling the Sprint Review a «demo» or «show and tell» misses its purpose: inspect and adapt together with stakeholders.",
+    "section": "Sprint Review"
+  },
+  {
+    "id": 224,
+    "area": "Artifacts",
+    "type": "single",
+    "text": "Which is the best Sprint Goal?",
+    "options": [
+      "Customers can pay by credit card in the web shop.",
+      "Finish items 412, 415 and 418.",
+      "Complete all items selected in Sprint Planning.",
+      "Switch the checkout page to HTML5."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A good Sprint Goal is one outcome-oriented objective. A ticket list, «finish everything» or a technical how are anti-patterns.",
+    "section": "A good Sprint Goal"
+  },
+  {
+    "id": 225,
+    "area": "Artifacts",
+    "type": "multi",
+    "text": "Which are benefits of a clear Sprint Goal? (Choose three.)",
+    "options": [
+      "The scope can change while the goal stays.",
+      "It helps decide whether new work belongs in the Sprint.",
+      "It can name a risk the Sprint should reduce.",
+      "It fixes the Sprint Backlog for the whole Sprint.",
+      "It replaces the Definition of Done."
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "A Sprint Goal gives flexibility, focus, purpose and unity; it can target a specific risk. It does not freeze the Sprint Backlog or replace the Definition of Done.",
+    "section": "A good Sprint Goal"
+  },
+  {
+    "id": 226,
+    "area": "Artifacts",
+    "type": "single",
+    "text": "In Sprint Planning, team members describe the Sprint Goal differently. What should they do?",
+    "options": [
+      "Refine the goal until everyone agrees how they will know it is reached.",
+      "Keep it – each person can interpret it as they like.",
+      "Let the Scrum Master decide the meaning.",
+      "Drop the Sprint Goal for this Sprint."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A good Sprint Goal is clear enough to check. Asking «how will we know we have reached it?» reveals different understandings.",
+    "section": "A good Sprint Goal"
+  },
+  {
+    "id": 227,
+    "area": "Artifacts",
+    "type": "tf",
+    "text": "The Sprint Backlog is the Developers' commitment.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The Sprint Backlog is a forecast and plan. The commitment for the Sprint Backlog is the Sprint Goal.",
+    "section": "Sprint Backlog and Sprint Goal"
+  },
+  {
+    "id": 228,
+    "area": "Done",
+    "type": "single",
+    "text": "A team cannot yet meet all requirements for a release in its Definition of Done. How should it handle them?",
+    "options": [
+      "Make the missing work transparent as undone work that must be finished before release, and strengthen the Definition of Done over time.",
+      "Leave them out and say nothing.",
+      "Plan a testing Sprint before every release.",
+      "Ask the Product Owner to waive them permanently."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Hidden undone work destroys transparency. Tracking it openly and growing the Definition of Done toward release quality keeps everyone informed.",
+    "section": "A good Definition of Done"
+  },
+  {
+    "id": 229,
+    "area": "Done",
+    "type": "single",
+    "text": "The team proposes a «testing Sprint» after every three development Sprints. What should the Scrum Master do?",
+    "options": [
+      "Help the team include testing in the Definition of Done so every Sprint delivers a Done Increment.",
+      "Accept it if the testing Sprint is timeboxed.",
+      "Ask management to approve it.",
+      "Rename it to «hardening Sprint»."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Every Sprint must deliver a Done, usable Increment. Special Sprints for testing or stabilising signal a weak Definition of Done.",
+    "section": "Increment and Definition of Done"
+  },
+  {
+    "id": 230,
+    "area": "Self-Managing Teams",
+    "type": "single",
+    "text": "What is psychological safety?",
+    "options": [
+      "The shared belief of a team that ideas, questions and mistakes can be raised without punishment or embarrassment.",
+      "A guarantee that nobody will ever disagree.",
+      "Protection of the team from all outside contact.",
+      "Trust between two specific people."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Psychological safety belongs to the group; trust is between two people. Both support empiricism.",
+    "section": "Leadership, trust and psychological safety"
+  },
+  {
+    "id": 231,
+    "area": "Self-Managing Teams",
+    "type": "single",
+    "text": "A manager wants to hand over all decisions to a new team immediately. What is the risk?",
+    "options": [
+      "Without clarity about the goal and the needed skills, handing over control leads to chaos; clarity, competence and control should grow in that order.",
+      "There is no risk; self-management works instantly.",
+      "The Scrum Master loses his job.",
+      "The Product Owner must then decide everything."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Teams can take over decisions once they understand the goal and have the skills. Leaders step back gradually, without walking away.",
+    "section": "Leadership, trust and psychological safety"
+  },
+  {
+    "id": 232,
+    "area": "Self-Managing Teams",
+    "type": "single",
+    "text": "A team follows all Scrum events but hides problems from management out of fear. What is missing?",
+    "options": [
+      "A culture of psychological safety – without it, transparency and empiricism do not work.",
+      "More detailed status reports.",
+      "A second Daily Scrum.",
+      "A stricter Scrum Master."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A culture of fear leads to Scrum on the surface only. Leaders build safety by framing work as learning and admitting their own gaps.",
+    "section": "Leadership, trust and psychological safety"
+  },
+  {
+    "id": 233,
+    "area": "Facilitation",
+    "type": "single",
+    "text": "Which technique lets everyone contribute in a Retrospective, including quiet team members?",
+    "options": [
+      "1-2-4-All: think alone, then in pairs, then in fours, then share with the whole group.",
+      "Let the most experienced Developer speak first.",
+      "Have the Scrum Master present the improvements.",
+      "Vote by show of hands immediately."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "1-2-4-All, a Liberating Structure, starts with silent thinking so everyone forms their own view before the discussion.",
+    "section": "Facilitation"
+  },
+  {
+    "id": 234,
+    "area": "Facilitation",
+    "type": "single",
+    "text": "During a discussion two team members start attacking each other personally. What should the facilitator do?",
+    "options": [
+      "Step in at once and bring the discussion back to the problem.",
+      "Let it continue – conflict is healthy.",
+      "End the meeting and report to management.",
+      "Take a side to resolve it quickly."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Conflict about the work is normal; personal attacks are not. The facilitator keeps the focus on the task and stays neutral.",
+    "section": "Facilitation"
+  },
+  {
+    "id": 235,
+    "area": "Coaching",
+    "type": "single",
+    "text": "A Scrum Master asks a Developer: «Have you tried mocking the external service?» Why is this weak coaching?",
+    "options": [
+      "It is advice disguised as a question and takes ownership away from the Developer.",
+      "Questions are never allowed in coaching.",
+      "The Scrum Master should have ordered it.",
+      "Technical topics are outside coaching."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Open, neutral questions help people find their own solutions. Leading questions are advice in disguise.",
+    "section": "Coaching, teaching and mentoring"
+  },
+  {
+    "id": 236,
+    "area": "Coaching",
+    "type": "single",
+    "text": "At which level of active listening should a coach work?",
+    "options": [
+      "At level 2 – fully focused on the speaker – and be able to reach level 3, noticing emotions and the unsaid.",
+      "At level 1 – focusing on own thoughts and judgements.",
+      "Listening levels are irrelevant for coaching.",
+      "Only at level 3, never at level 2."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "At level 1 you hear your own inner voice. Coaching needs full attention on the speaker (level 2) and sensitivity to the whole situation (level 3).",
+    "section": "Coaching, teaching and mentoring"
+  },
+  {
+    "id": 237,
+    "area": "Product Value",
+    "type": "single",
+    "text": "Which describes the «three Vs» of a Product Owner?",
+    "options": [
+      "Vision, value, validation – mapping to transparency, inspection and adaptation.",
+      "Velocity, volume, variance.",
+      "Vision, velocity, verification.",
+      "Value, vendor, version."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Vision makes the why transparent, value gives something to inspect, validation drives adaptation.",
+    "section": "Vision, value and validation"
+  },
+  {
+    "id": 238,
+    "area": "Product Value",
+    "type": "tf",
+    "text": "Until a feature has reached users, the value it is meant to create is a hypothesis.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Only real use shows whether the expected value appears. That is why Product Owners validate ideas early and often.",
+    "section": "Vision, value and validation"
+  },
+  {
+    "id": 239,
+    "area": "Product Backlog Management",
+    "type": "multi",
+    "text": "Which statements about refinement are true? (Choose two.)",
+    "options": [
+      "Not everyone has to attend every refinement session, but the Developers who will do the work size the items.",
+      "Refinement done only by analysts and lead developers is an anti-pattern.",
+      "Refinement is a mandatory event for the whole Scrum Team.",
+      "The whole Product Backlog should be refined in detail."
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "explanation": "Refinement is an ongoing activity. The team decides how to do it; everyone takes part over time, and only the top of the backlog is refined in detail.",
+    "section": "Product Backlog refinement"
+  },
+  {
+    "id": 240,
+    "area": "Product Backlog Management",
+    "type": "single",
+    "text": "Which is a sign that the Product Backlog is not refined enough?",
+    "options": [
+      "The team often misses its Sprint Goal and clarifies items during the Sprint.",
+      "The Sprint Review is held every Sprint.",
+      "The Developers ask the Product Owner questions.",
+      "Items at the bottom of the backlog are vague."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Too little refinement shows in Sprint Planning and during the Sprint. Vague items at the bottom are normal.",
+    "section": "Product Backlog refinement"
+  },
+  {
+    "id": 241,
+    "area": "Forecasting and Release Planning",
+    "type": "single",
+    "text": "Which factors make delivery most predictable?",
+    "options": [
+      "A strict Definition of Done, small items, Sprints of fixed length and cross-functional teams with few dependencies.",
+      "More time spent on up-front planning.",
+      "Detailed estimates in hours for every item.",
+      "Lowering quality when a date is at risk."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Predictability comes from how the team works. More planning time does not make complex work more predictable, and cutting quality creates debt.",
+    "section": "Forecasting and release planning"
+  },
+  {
+    "id": 242,
+    "area": "Forecasting and Release Planning",
+    "type": "tf",
+    "text": "Story points are required in Scrum.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Scrum mentions sizing but prescribes no technique. Counting items or T-shirt sizes are equally valid; the conversation matters more than the number.",
+    "section": "Forecasting and release planning"
+  },
+  {
+    "id": 243,
+    "area": "Forecasting and Release Planning",
+    "type": "single",
+    "text": "How does Scrum limit financial risk for a sponsor?",
+    "options": [
+      "Sponsors can fund a few Sprints at a time and decide after each Sprint Review whether to continue.",
+      "By fixing the budget for the entire product up front.",
+      "By keeping a detailed risk register.",
+      "By releasing only once at the end."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Short Sprints and Done Increments let sponsors fund incrementally and stop early if the value does not appear.",
+    "section": "How Scrum manages risk"
+  },
+  {
+    "id": 244,
+    "area": "Forecasting and Release Planning",
+    "type": "single",
+    "text": "Who sets the WIP limits for the Sprint Backlog in a Scrum Team that uses Kanban practices?",
+    "options": [
+      "The Developers, as owners of that workflow; they are best adapted in the Sprint Retrospective.",
+      "The Scrum Master.",
+      "The Product Owner.",
+      "Management."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Whoever owns the workflow sets its WIP limits. Exceeding a limit is a deliberate exception to discuss in the Retrospective.",
+    "section": "Flow and the Kanban Guide for Scrum Teams"
   }
 ];

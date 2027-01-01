@@ -21,6 +21,12 @@ import { ExamConfig } from './exam-config.model';
       <tr><th>Passing score</th><td>{{ passMarkPercent }} %</td></tr>
     </table>
 
+    <details class="figures">
+      <summary>Scrum at a glance</summary>
+      <img src="scrum_framework.svg" alt="The Scrum framework: Product Backlog with Product Goal, Sprint Planning, Sprint Backlog with Sprint Goal, Sprint with Daily Scrum, Increment with Definition of Done, Sprint Review and Sprint Retrospective" />
+      <img src="scrum_values.svg" alt="The five Scrum Values – commitment, focus, openness, respect, courage – bring transparency, inspection and adaptation to life and build trust" />
+    </details>
+
     <h2>Settings</h2>
     <div class="settings">
       <label class="switch-row">

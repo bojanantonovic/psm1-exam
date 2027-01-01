@@ -2115,5 +2115,125 @@ export const FOCUS_QUESTIONS: readonly Question[] = [
     ],
     "explanation": "Whoever owns the workflow sets its WIP limits. Exceeding a limit is a deliberate exception to discuss in the Retrospective.",
     "section": "Flow and the Kanban Guide for Scrum Teams"
+  },
+  {
+    "id": 245,
+    "area": "Scrum Team",
+    "type": "single",
+    "text": "Several Scrum Teams work on one product using Nexus. Who is accountable for producing an Integrated Increment at least every Sprint?",
+    "options": [
+      "The Nexus Integration Team.",
+      "Each Scrum Master separately.",
+      "The Product Owner alone.",
+      "A release manager outside the teams."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "In Nexus the Nexus Integration Team – the Product Owner, a Scrum Master and members often drawn from the teams – is accountable for integration.",
+    "section": "Several teams on one product"
+  },
+  {
+    "id": 246,
+    "area": "Scrum Team",
+    "type": "multi",
+    "text": "Which stay single even when three to nine Scrum Teams work on one product with Nexus? (Choose two.)",
+    "options": [
+      "The Product Backlog.",
+      "The Product Owner.",
+      "The Sprint Backlog.",
+      "The Daily Scrum."
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "explanation": "One product has one Product Backlog and one Product Owner. Each team keeps its own Sprint Backlog and Daily Scrum; Nexus adds a Nexus Sprint Backlog and a Nexus Daily Scrum.",
+    "section": "Several teams on one product"
+  },
+  {
+    "id": 247,
+    "area": "Scrum Team",
+    "type": "single",
+    "text": "An organisation wants to scale from one to six teams. What should come first?",
+    "options": [
+      "Make sure one team works well with Scrum, then add teams while minimising dependencies and integration problems.",
+      "Add all teams at once to speed up delivery.",
+      "Give each team its own Product Backlog.",
+      "Let each team define its own Definition of Done."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "More teams mean more coordination, not automatically more speed. Scaling builds on a team that already works well.",
+    "section": "Several teams on one product"
+  },
+  {
+    "id": 248,
+    "area": "Scrum Values",
+    "type": "single",
+    "text": "A company holds all Scrum events, but the Sprint Review has turned into a status report with burn-down and defect counts, and stakeholders stop coming. Which Scrum Value is most clearly missing?",
+    "options": [
+      "Courage – to show the real Increment openly, even if it disappoints.",
+      "Focus.",
+      "Commitment.",
+      "Respect."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A Sprint Review needs the courage to put the actual Increment up for honest feedback instead of presenting effort.",
+    "section": "The Scrum Values"
+  },
+  {
+    "id": 249,
+    "area": "Scrum Values",
+    "type": "single",
+    "text": "Former line managers became Scrum Masters, while their own managers still hold them accountable for the team's output. What is the likely effect?",
+    "options": [
+      "The team stops being open and hides problems.",
+      "The team becomes more transparent.",
+      "The Product Owner gains more authority.",
+      "Nothing changes."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "When the Scrum Master is still judged like a manager, the team puts on a good face and hides failures – openness and empiricism suffer.",
+    "section": "The Scrum Values"
+  },
+  {
+    "id": 250,
+    "area": "Scrum Values",
+    "type": "single",
+    "text": "An organisation introduced Scrum by training everyone and holding every event, but results did not improve. What is the most likely reason?",
+    "options": [
+      "The adoption was mechanical: the Scrum Values and principles were not lived.",
+      "Scrum does not work for this kind of product.",
+      "The Sprints were too long.",
+      "There were too few events."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The framework is easy to learn; living its values is the hard part. Without them, things change on the surface but outcomes stay the same.",
+    "section": "The Scrum Values"
+  },
+  {
+    "id": 251,
+    "area": "Product Value",
+    "type": "single",
+    "text": "How can a Product Owner show the value of the items at the top of the Product Backlog?",
+    "options": [
+      "State a measurable value hypothesis for each and check it after release.",
+      "Rely on the loudest stakeholder's opinion.",
+      "Order by the size of each item.",
+      "Use velocity as the value measure."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Value hypotheses that are measured after release turn ordering from a war of opinions into an evidence-based decision.",
+    "section": "Product value and outcomes"
   }
 ];

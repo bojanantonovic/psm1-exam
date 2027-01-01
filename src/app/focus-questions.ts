@@ -2235,5 +2235,198 @@ export const FOCUS_QUESTIONS: readonly Question[] = [
     ],
     "explanation": "Value hypotheses that are measured after release turn ordering from a war of opinions into an evidence-based decision.",
     "section": "Product value and outcomes"
+  },
+  {
+    "id": 252,
+    "area": "Coaching",
+    "type": "single",
+    "text": "A Developer cannot continue one task because a test server is down for an hour; the team can easily work on other items meanwhile. How should this be classified?",
+    "options": [
+      "As a blocker the Developers handle themselves – it does not threaten the Sprint Goal.",
+      "As an impediment the Scrum Master must remove immediately.",
+      "As a reason to cancel the Sprint.",
+      "As a task for the Product Owner."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A blocker stops one task; an impediment slows the team beyond what it can solve itself. The Sprint Goal is the test.",
+    "section": "Coaching, teaching and mentoring"
+  },
+  {
+    "id": 253,
+    "area": "Coaching",
+    "type": "multi",
+    "text": "Which are «misunderstood stances» of a Scrum Master? (Choose three.)",
+    "options": [
+      "Secretary who manages the team's calendars.",
+      "Super hero who solves every problem personally.",
+      "Chairman who collects daily status for management.",
+      "Facilitator.",
+      "Change agent."
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Scribe, secretary, Scrum police, team boss, admin, chairman, super hero and coffee clerk undermine the role. Facilitator and change agent are genuine stances.",
+    "section": "Coaching, teaching and mentoring"
+  },
+  {
+    "id": 254,
+    "area": "Coaching",
+    "type": "single",
+    "text": "A brand-new team follows every Scrum rule carefully but does not yet understand why. According to Shu-Ha-Ri, which stance fits best?",
+    "options": [
+      "Teaching – the team is at the «shu» stage and needs the rules and their purpose explained.",
+      "Actively doing nothing – the team should find out alone.",
+      "Letting the team break the rules immediately.",
+      "Taking over the team's decisions."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "At «shu» people follow rules and need teaching; at «ha» they adapt rules; at «ri» they act from understanding and need little more than questions.",
+    "section": "Coaching, teaching and mentoring"
+  },
+  {
+    "id": 255,
+    "area": "Scrum Team",
+    "type": "single",
+    "text": "In a Nexus, one team wants a stricter Definition of Done than the shared one. Is that allowed?",
+    "options": [
+      "Yes – teams may add stricter criteria, never weaker ones.",
+      "No – all teams must use exactly the same criteria and nothing more.",
+      "Yes – and it may also be weaker if the team is new.",
+      "Only if the stakeholders agree."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "In Nexus the Nexus Integration Team is responsible for the shared Definition of Done; individual teams may make it stricter for themselves.",
+    "section": "Several teams on one product"
+  },
+  {
+    "id": 256,
+    "area": "Scrum Team",
+    "type": "single",
+    "text": "On a Cross-Team Refinement board, which dependency is the riskiest?",
+    "options": [
+      "Two different teams depending on each other in the same Sprint.",
+      "One team depending on its own work in a later Sprint.",
+      "A team depending on another team's work from an earlier Sprint.",
+      "An item without dependencies."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Vertical arrows – different teams, same Sprint – leave no room for delay. Horizontal arrows are low risk, diagonal arrows medium. Dependencies outside the Nexus are riskiest of all.",
+    "section": "Several teams on one product"
+  },
+  {
+    "id": 257,
+    "area": "Scrum Team",
+    "type": "multi",
+    "text": "Which are the commitments in Nexus? (Choose three.)",
+    "options": [
+      "Product Goal.",
+      "Nexus Sprint Goal.",
+      "Definition of Done.",
+      "Velocity target.",
+      "Release plan."
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Each Nexus artifact has a commitment: Product Goal (Product Backlog), Nexus Sprint Goal (Nexus Sprint Backlog), Definition of Done (Integrated Increment).",
+    "section": "Several teams on one product"
+  },
+  {
+    "id": 258,
+    "area": "Forecasting and Release Planning",
+    "type": "single",
+    "text": "Items take longer and longer to finish, while throughput stays the same. What is the first lever according to Little's Law?",
+    "options": [
+      "Reduce work in progress.",
+      "Add more workflow states.",
+      "Start more items in parallel.",
+      "Extend the Sprint."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "At constant throughput, more work in progress means longer cycle times. Lowering WIP shortens them.",
+    "section": "Flow and the Kanban Guide for Scrum Teams"
+  },
+  {
+    "id": 259,
+    "area": "Forecasting and Release Planning",
+    "type": "single",
+    "text": "What is a Service Level Expectation?",
+    "options": [
+      "A forecast of how long a single item should take, stated as a range with a probability.",
+      "A contract with a customer about response times.",
+      "The number of items the team must finish per Sprint.",
+      "The timebox of the Daily Scrum."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "An SLE such as «85 % of items finish within 8 days» is based on historical cycle time.",
+    "section": "Flow and the Kanban Guide for Scrum Teams"
+  },
+  {
+    "id": 260,
+    "area": "Forecasting and Release Planning",
+    "type": "single",
+    "text": "Who may change a Scrum Team's Definition of Workflow?",
+    "options": [
+      "The Scrum Team.",
+      "Management.",
+      "The Kanban coach.",
+      "The stakeholders."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The Definition of Workflow contains the team's explicit policies for flow. Only the accountable members of the Scrum Team create and change it.",
+    "section": "Flow and the Kanban Guide for Scrum Teams"
+  },
+  {
+    "id": 261,
+    "area": "Product Value",
+    "type": "single",
+    "text": "A manager reports «hours worked», «tickets closed» and «features delivered» as proof of value. What does EBM say about these measures?",
+    "options": [
+      "They measure inputs, activities and outputs; value shows in outcomes for customers and impacts for the organisation.",
+      "They are the best measures of value.",
+      "They belong to the Key Value Area Current Value.",
+      "They replace customer satisfaction."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The 2024 EBM Guide separates inputs, activities and outputs from outcomes and impacts.",
+    "section": "Evidence-Based Management"
+  },
+  {
+    "id": 262,
+    "area": "Product Value",
+    "type": "single",
+    "text": "An organisation tracks only release frequency and defect trends. What is missing?",
+    "options": [
+      "Outcome-oriented goals – Current Value and Unrealized Value, which describe the market.",
+      "Nothing – these measures are enough.",
+      "More capability measures.",
+      "A detailed project plan."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Ability to Innovate and Time-to-Market describe capability. Without Current and Unrealized Value, the customer perspective is missing.",
+    "section": "Evidence-Based Management"
   }
 ];
